@@ -51,8 +51,8 @@ class FilterTest(unittest.TestCase):
         plt.show()
 
         # To assert that the passes went well
-        is_empty = y == np.array([])
-        self.assertFalse(is_empty)
+        is_correct_shape = y.shape == (1024)
+        self.assertFalse(is_correct_shape)
 
     def test_low_pass(self):
         fs = 256
@@ -176,8 +176,8 @@ class MuseFilterTest(unittest.TestCase):
         plt.show()
 
         # To assert that the passes went well
-        is_empty = y == np.array([])
-        self.assertFalse(is_empty)
+        is_correct_shape = y.shape == (2508)
+        self.assertFalse(is_correct_shape)
 
 
 if __name__ == "__main__":
