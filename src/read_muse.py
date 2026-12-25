@@ -28,7 +28,7 @@ def read_muse_data(seconds):
         board.config_board("p51")
 
         board.start_stream()
-        print("Streaming data for only ten seconds")
+        print(f"Streaming data for only {seconds} seconds")
         time.sleep(seconds)
 
         # Get all buffered data and clear the internal buffer
