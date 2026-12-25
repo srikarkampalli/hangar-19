@@ -1,12 +1,12 @@
 # Import previous functions from modules
 from read_muse import read_muse_data
 from band_power import give_power_bands
-from filter import ButterworthLowPass, ButterworthHighPass
+from filter import ButterworthLowPass, ButterworthHighPass, NotchFilter
 import pandas as pd
 import numpy as np
 
 
-def run_full_workflow(seconds, low_filter, high_filter):
+def run_full_workflow(seconds, low_filter, high_filter, notch_filter):
     # Get the initial Muse data
     eeg_data = read_muse_data(seconds)
 
@@ -19,6 +19,7 @@ def run_full_workflow(seconds, low_filter, high_filter):
             # Send each sample through the filters
             filtered = high_filter.process(sample)
             filtered = low_filter.process(filtered)
+            filtered = notch_filter.process(filtered)
             y.append(filtered)
 
         y = np.array(y)
@@ -30,7 +31,7 @@ def run_full_workflow(seconds, low_filter, high_filter):
         low_filter.reset()
 
     power_dict = give_power_bands(eeg_df)
-    print(power_dict)
+    return power_dict
 
 
 # For testing purposes, obviously...
@@ -39,4 +40,8 @@ if __name__ == "__main__":
     fs = 256
     low_filter = ButterworthLowPass(40, fs)
     high_filter = ButterworthHighPass(1, fs)
-    run_full_workflow(1, low_filter, high_filter)
+    notch_filter = NotchFilter(60, fs, 30)
+    power_dict = run_full_workflow(1, low_filter, high_filter, notch_filter)
+
+    # Print the final power dictionary
+    print(power_dict)

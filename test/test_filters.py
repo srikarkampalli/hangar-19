@@ -4,7 +4,7 @@ import os
 # Add 'hangar-19' folder to Python's search list
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from src.filter import ButterworthHighPass, ButterworthLowPass
+from src.filter import ButterworthHighPass, ButterworthLowPass, NotchFilter
 import numpy as np
 import matplotlib.pyplot as plt
 import unittest
@@ -151,6 +151,7 @@ class MuseFilterTest(unittest.TestCase):
 
         self.low_filter = ButterworthLowPass(40, self.fs)
         self.high_filter = ButterworthHighPass(1, self.fs)
+        self.notch_filter = NotchFilter(60, self.fs, 30.0)
 
     def test_muse_pass(self):
         print("COMBINED MUSE PASS")
@@ -158,6 +159,7 @@ class MuseFilterTest(unittest.TestCase):
         for sample in self.af7_data:
             filtered = self.high_filter.process(sample)
             filtered = self.low_filter.process(filtered)
+            filtered = self.notch_filter.process(filtered)
             y.append(filtered)
 
         y = np.array(y)
