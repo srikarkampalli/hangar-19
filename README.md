@@ -9,6 +9,8 @@ The image was taken from Wikipedia, just so you know.
 # The "architecture"
 - Look, look. I do know that the word is a pretty good buzzword that can annoy some at times, but I just had to use it. I could not control myself.
 - We will start with the Brainflow framework, which will stream data from the Muse via Bluetooth. It's pretty neat.
-- Then, I will implement high and low-pass filters on my own to filter the EEG data. It is even more neat than the framework.
+- Then, I will implement high and low-pass filters on my own to filter the EEG data. It is even more neat than the framework. Also Notch filters since there is electrical noise in American power lines. Sweet.
 - After, I will implement Welch's method for the final power estimation.
 - Finally, I will have to write up the code to send to my ESP32 (LAFVIN) board to send and then read. This is going to be fun!
+# The neuron model
+- This can arguably be considered as much more tricky than the filter part, but I will be using the LIF model.

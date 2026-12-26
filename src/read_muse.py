@@ -102,13 +102,6 @@ def read_muse_data(seconds):
 
     eeg_df = eeg_df.set_index("Timestamp")
 
-    # Plot the raw signals (processing will be later)
-    eeg_df.plot(y=["TP9", "AF7", "AF8", "TP10"], kind="line")
-
-    plt.title("Raw EEG Data from Muse 2")
-    plt.ylabel("Microvolts")
-    plt.show()
-
     # Return a CSV
     eeg_df.to_csv("eeg_data.csv")
 
