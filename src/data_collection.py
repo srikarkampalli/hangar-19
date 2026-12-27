@@ -79,4 +79,5 @@ def main():
     data_df.to_csv("ml_data.csv")
 
 
-main()
+if __name__ == "__main__":
+    main()

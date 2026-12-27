@@ -18,7 +18,7 @@ def parse_matrix(raw_str):
 
 class EEGDataset(Dataset):
     def __init__(self):
-        df = pd.read_csv("ml_data.csv")
+        df = pd.read_csv("data/ml_data.csv")
 
         X_list = [parse_matrix(row) for row in df.iloc[:, 1]]
 
@@ -64,25 +64,26 @@ class hangar_19_cnn(nn.Module):
         return x
 
 
-eeg_data = EEGDataset()
-generator = torch.Generator().manual_seed(42)
-train_ds, val_ds, test_ds = random_split(
-    eeg_data, [0.7, 0.15, 0.15], generator=generator
-)
+if __name__ == "__main__":
+    eeg_data = EEGDataset()
+    generator = torch.Generator().manual_seed(42)
+    train_ds, val_ds, test_ds = random_split(
+        eeg_data, [0.7, 0.15, 0.15], generator=generator
+    )
 
-# Create the final DataLoaders
-train_loader = DataLoader(train_ds, batch_size=5, shuffle=True)
-val_loader = DataLoader(val_ds, batch_size=3, shuffle=False)
-test_loader = DataLoader(test_ds, batch_size=3, shuffle=False)
+    # Create the final DataLoaders
+    train_loader = DataLoader(train_ds, batch_size=5, shuffle=True)
+    val_loader = DataLoader(val_ds, batch_size=3, shuffle=False)
+    test_loader = DataLoader(test_ds, batch_size=3, shuffle=False)
 
-# Define the torch device and model
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-model = hangar_19_cnn().to(device)
+    # Define the torch device and model
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = hangar_19_cnn().to(device)
 
-# Define the loss function and hyperparameters
-criterion = nn.MSELoss()
-optimizer = torch.optim.Adadelta(model.parameters(), lr=1e-3)
-epochs = 20
+    # Define the loss function and hyperparameters
+    criterion = nn.MSELoss()
+    optimizer = torch.optim.Adadelta(model.parameters(), lr=1e-3)
+    epochs = 20
 
 
 # Set up the training function
@@ -135,8 +136,7 @@ def evaluate():
     eval_loss /= 15
     print(f"Eval loss: {eval_loss:.4f}")
 
+    train(20)
+    evaluate()
 
-train(20)
-evaluate()
-
-torch.save(model.state_dict(), "model_weights.pth")
+    torch.save(model.state_dict(), "data/model_weights.pth")

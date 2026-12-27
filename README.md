@@ -14,3 +14,5 @@ The image was taken from Wikipedia, just so you know.
 - Finally, I will have to write up the code to send to my ESP32 (LAFVIN) board to send and then read. This is going to be fun!
 # The neuron model
 - This can arguably be considered as much more tricky than the filter part, but I will be using the LIF model.
+- This is also just a bunch of resistors and capacitors, so that's cool.
+- There is also a GUI!
