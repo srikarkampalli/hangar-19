@@ -6,8 +6,8 @@
 #include <ArduinoJson.h>
 
 // Set the charging and read pins, along with the tresholds.
-const int charge_pins[5] = {12, 14, 27, 26, 25};
-const int read_pins[5] = {33, 32, 35, 34, 2};
+const int charge_pins[5] = {13, 14, 27, 26, 25};
+const int read_pins[5] = {33, 32, 35, 34, 36};
 const float thresholds[5] = {0.18, 0.15, 0.45, 0.20, 0.02};
 
 // Set the transistor drain pin.
@@ -79,7 +79,7 @@ void handle_post_array(){
             Serial.print("CHARGING W PWM: PIN ");
             Serial.println(charge_pins[j]);
 
-            int charge_duty = (input[i][j]) * 255;
+            int charge_duty = constrain(input[i][j] * 255, 0, 255);
             ledcWrite(charge_pins[j], charge_duty);
 
             // Let the write chill
@@ -128,7 +128,7 @@ void setup(){
 
   // Keep the connection waiting
   while (WiFi.status() != WL_CONNECTED){
-    delay(500);
+    delay(3000);
   }
 
   Serial.print("ESP32 IP: ");

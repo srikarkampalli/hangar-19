@@ -30,9 +30,6 @@ def send_and_receive(input):
 
 ml_df = pd.read_csv("ml_data.csv")
 
-# Remove the annoying unnamed columns
-ml_df = ml_df.loc[:, ~ml_df.columns.str.contains("Unnamed")]
-
 
 raw_outputs = []
 
@@ -53,4 +50,8 @@ for input_matrix in ml_df["input"]:
     raw_outputs.append(output)
 
 ml_df["hidden_output"] = raw_outputs
+
+# Remove the annoying unnamed columns
+ml_df = ml_df.loc[:, ~ml_df.columns.str.contains("Unnamed")]
+
 ml_df.to_csv("ml_data.csv")
