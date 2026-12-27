@@ -53,7 +53,7 @@ def on_click(seconds):
 
 # Make the app
 app = ctk.CTk()
-app.geometry("1200x800+600+600")
+app.geometry("1200x800")
 app.title("Hangar 19 GUI")
 
 # Create the button
