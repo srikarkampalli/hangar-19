@@ -7,6 +7,7 @@ import numpy as np
 import os
 
 
+# Define the full function for the workflow
 def run_collection_workflow(seconds, low_filter, high_filter, notch_filter):
     # Get the initial Muse data
     eeg_data = read_muse_data(seconds)
@@ -79,5 +80,6 @@ def main():
     data_df.to_csv("ml_data.csv")
 
 
+# Run the main function only if I am running it in this file. We don't want any more issues.
 if __name__ == "__main__":
     main()

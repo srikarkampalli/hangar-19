@@ -3,6 +3,7 @@
 import numpy as np
 from scipy import integrate, signal
 
+# Import the bands and their respective frequencies
 bands = {
     "delta": (1, 4),
     "theta": (4, 8),
@@ -12,6 +13,7 @@ bands = {
 }
 
 
+# Create a function for getting the power of the bands
 def give_power_bands(eeg_data, window_sec=2):
     # Yes, I am assuming that the EEG data comes in the beautiful form of a DataFrame.
     fs = 256
@@ -20,6 +22,7 @@ def give_power_bands(eeg_data, window_sec=2):
     power_dict = dict()
     channels = ["TP9", "AF7", "AF8", "TP10"]
 
+    # Cycle through the channels
     for channel in channels:
         channel_data = eeg_data[channel].to_numpy()
 
