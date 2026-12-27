@@ -1,5 +1,5 @@
 # Get the basic modules in
-import torch, ast
+import torch, ast, re, json
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader, random_split
@@ -7,13 +7,22 @@ import pandas as pd
 import numpy as np
 
 
+# Get the parsing in
+def parse_matrix(raw_str):
+    # Add commas between numbers (nobody understands regex)
+    cleaned = re.sub(r"(?<=[0-9.])\s+(?=[0-9.-])", ", ", raw_str.strip())
+    # Add commas between closing and opening brackets
+    cleaned = re.sub(r"\]\s*\[", "], [", cleaned)
+    return json.loads(cleaned)
+
+
 class EEGDataset(Dataset):
     def __init__(self):
         df = pd.read_csv("ml_data.csv")
 
-        X_list = [np.fromstring(row.strip("[]"), sep="") for row in df.iloc[:, 1]]
+        X_list = [parse_matrix(row) for row in df.iloc[:, 1]]
 
-        y_list = [ast.literal_eval(row) for row in df.iloc[:, 2]]
+        y_list = [parse_matrix(row) for row in df.iloc[:, 2]]
 
         # Create float32 tensors
         self.X = torch.tensor(np.array(X_list), dtype=torch.float32)
@@ -32,7 +41,7 @@ class hangar_19_cnn(nn.Module):
 
         self.features = nn.Sequential(
             nn.Conv1d(
-                in_channels=5,
+                in_channels=4,
                 out_channels=16,
                 kernel_size=5,
                 padding=2,
@@ -52,7 +61,7 @@ class hangar_19_cnn(nn.Module):
         x = x.squeeze(-1)
         x = self.classifier(x)
 
-        return F.sigmoid(x)
+        return x
 
 
 eeg_data = EEGDataset()
@@ -123,6 +132,7 @@ def evaluate():
             y_hat = model(X_batch)
             loss = criterion(y_hat, y_batch)
             eval_loss += loss.item() * 3
+    eval_loss /= 15
     print(f"Eval loss: {eval_loss:.4f}")
 
 

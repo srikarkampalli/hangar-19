@@ -54,7 +54,7 @@ def run_collection_workflow(seconds, low_filter, high_filter, notch_filter):
 
 
 # For testing purposes, obviously...
-if __name__ == "__main__":
+def main():
     # Create an appropriate filter.
     fs = 256
     low_filter = ButterworthLowPass(40, fs)
@@ -77,3 +77,6 @@ if __name__ == "__main__":
     data_df["input"] = pd.Series(input_matrix_list)
     data_df["output"] = pd.Series(output_vector_list)
     data_df.to_csv("ml_data.csv")
+
+
+main()
